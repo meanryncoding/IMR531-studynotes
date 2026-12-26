@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IMR531 Electronic Records Management revision</title>
+<meta name="description" content="Interactive notes, quizzes with answers and flashcards for IMR531 Electronic Records Management.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6142'/%3E%3Cpath d='M6 20h20v6H6z' fill='%23ffe84d'/%3E%3Cpath d='M9 7h14v4H9z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Gabarito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#081f17);--ink:light-dark(#10291f,#e9f5ee);--soft:light-dark(#4b6659,#a5c9b7);
+--blue:light-dark(#0f6142,#157a54);--link:light-dark(#0f6142,#8fe0b8);--tint:light-dark(#e8f5ed,#143a2c);--line:light-dark(#bcdac9,#2f5c49);
+--hi:#ffe84d;--hi-ink:#10291f;--pink:light-dark(#ffd0e3,#5a2350);--ok:light-dark(#0b7a4a,#6fe3ae);--okbg:light-dark(#dcf7e9,#0f3f38);--no:light-dark(#b81845,#ff9dba);--nobg:light-dark(#ffe3eb,#4a1838)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3,.btn,.num{font-family:Gabarito,"Trebuchet MS",sans-serif;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.1rem,5.2vw,3.4rem);font-weight:800;letter-spacing:-.015em}
+h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:700}h3{font-size:1.25rem;font-weight:700}
+p{margin:.7em 0;max-width:70ch}a{color:var(--link)}
+.wrap{max-width:1160px;margin:auto;padding-inline:clamp(16px,4vw,36px)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:4px}
+.blue :focus-visible{outline-color:var(--hi)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border:2px solid var(--blue);background:var(--blue);color:#fff;border-radius:8px;font-size:1.05rem;font-weight:700;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.12)}.btn.line{background:none;color:var(--link);border-color:var(--line)}.btn.hi{background:var(--hi);border-color:var(--hi);color:var(--hi-ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.muted{color:var(--soft)}
+header{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:60px}
+header b{font:800 1.15rem Gabarito,sans-serif;color:var(--link)}header a{text-decoration:none}
+nav{display:flex}nav a{padding:12px clamp(8px,1.6vw,16px);font-weight:700;color:var(--ink)}
+nav a[aria-current]{box-shadow:inset 0 -5px var(--hi)}
+.blue{background:var(--blue);color:#fff}.blue .muted{color:#cfeedd}
+footer{border-top:1px solid var(--line);margin-top:64px;padding-block:24px;font-size:.93rem;color:var(--soft)}
+@media(max-width:480px){header b span{display:none}}
+@media print{header,footer,.noprint,aside{display:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="#home"><b>IMR531<span> revision</span></b></a><nav aria-label="Main"><a href="#home">Notes</a><a href="#quiz">Quiz</a><a href="#cards">Flashcards</a></nav></div></header>
+<style>
+/* Home: course map */
+.map{position:relative;height:540px}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map svg path{fill:none;stroke:#6fc49b;stroke-width:3}
+.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:400px;text-align:center}
+.core p{margin:12px auto 18px;max-width:30ch}
+.node{position:absolute;transform:translate(-50%,-50%);width:270px;min-height:104px;padding:12px 16px 14px;background:#fff;color:#10291f;border-radius:8px;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.node strong{font:700 1.14rem/1.15 Gabarito,sans-serif}
+.node:hover{background:var(--hi)}
+.node small{font-size:.86rem;color:#40594d}
+.bar{height:7px;background:#d3e9dc;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--hi);box-shadow:inset 0 0 0 1px #b39a00;border-radius:4px}
+.node:hover .bar i{background:#0f6142;box-shadow:none}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;padding-block:48px 0}
+.ways p{margin:.5em 0 1em}
+@media(max-width:1000px){.map{height:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-block:32px}.map svg{display:none}.core,.node{position:static;transform:none;width:auto}.core{grid-column:1/-1;text-align:left;margin-bottom:12px}.core p{margin-inline:0}.core .row{justify-content:flex-start!important}.ways{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(max-width:520px){.map{grid-template-columns:minmax(0,1fr)}.node{min-height:0}}
+/* Topic */
+.top{padding-block:36px 32px}.top p{margin:.6em 0 0;font-size:1.12rem}
+.cols{display:grid;grid-template-columns:250px minmax(0,1fr);gap:48px;padding-top:32px}
+aside{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;padding-right:6px}
+aside a{display:block;padding:7px 10px;color:var(--ink);text-decoration:none;font-size:.97rem;line-height:1.3;border-radius:6px}aside a:hover{background:var(--tint)}aside a.done::after{content:" (done)";color:var(--ok)}
+.tool{position:sticky;top:61px;z-index:5;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line)}
+.sec{padding-block:30px 26px;border-bottom:1px solid var(--line)}
+.sec ul,.sec ol{padding-left:1.3em;max-width:72ch;margin:.7em 0}.sec li{margin:.35em 0}
+mark{background:light-dark(#fff29a,#fff29a00);color:inherit;padding:.05em .18em;border-radius:3px;font-weight:700;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+@media(prefers-color-scheme:dark){mark{color:var(--hi)}}
+.cover mark{cursor:pointer}.cover mark:not(.show){background:var(--hi);color:transparent;user-select:none}
+.eg,.tip{padding:14px 18px;border-radius:8px;margin:1em 0;max-width:74ch}.eg{background:var(--tint)}.tip{background:var(--pink)}
+.eg b:first-child,.tip b:first-child{font-family:Gabarito,sans-serif}
+.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;width:100%;font-size:.98rem}th{text-align:left;font-family:Gabarito,sans-serif;border-bottom:3px solid var(--link);padding:8px 14px 8px 0;vertical-align:bottom}td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.chk{display:inline-flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;font-weight:700}.chk input{width:22px;height:22px;accent-color:#0f6142}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr);padding-top:20px;gap:12px}aside{position:static;max-height:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}aside h3{grid-column:1/-1}aside a{min-height:44px}}
+@media(max-width:480px){.tool{gap:8px;flex-wrap:nowrap}.tool .btn{flex:1;padding:8px 6px;font-size:.98rem}}
+@media(max-width:600px){table{font-size:.92rem}td,th{padding-right:10px}}
+/* Extra and continuum diagram */
+.xt{padding:12px 18px;border:2px dashed var(--line);border-radius:8px;margin:1em 0;max-width:74ch}
+.rcm{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:24px;align-items:center;margin:1.2em 0}
+.rcm svg{width:100%;height:auto}.rcm circle{fill:var(--bg);stroke:var(--link);stroke-width:2;cursor:pointer}.rcm circle:hover{fill:var(--tint)}.rcm circle.on{fill:var(--hi)}
+.rcm text{font:700 13px Gabarito,sans-serif;fill:var(--ink);text-anchor:middle;pointer-events:none}.rcm text.d{paint-order:stroke;stroke:var(--bg);stroke-width:4px}.rcm text.on{fill:var(--hi-ink);stroke:none}.rcm line{stroke:var(--soft);stroke-width:1.5;pointer-events:none}
+@media(max-width:700px){.rcm{grid-template-columns:minmax(0,1fr)}}
+/* Sort, written */
+.item{padding:14px 0;border-bottom:1px solid var(--line)}.item p{margin:0 0 8px;font-weight:700}
+.pill{min-height:44px;padding:6px 14px;border:2px solid var(--line);background:none;border-radius:8px;cursor:pointer}.pill:hover{border-color:var(--link)}
+.pill[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.pill.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}.pill.no{background:var(--nobg);border-color:var(--no);color:var(--no);text-decoration:line-through}
+textarea{width:100%;min-height:120px;padding:12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);margin:10px 0;resize:vertical}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:12px 0;font-weight:700;min-height:44px}
+/* Quiz, cards */
+.stage{max-width:800px;margin:auto;padding-block:36px}
+fieldset{border:0;padding:0;margin:26px 0}legend{font:700 1.2rem Gabarito,sans-serif;padding:0;margin-bottom:10px}
+.opt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;padding:14px 16px;margin:10px 0;border:2px solid var(--line);border-radius:8px;background:none;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--link);background:var(--tint)}.opt b{font-family:Gabarito,sans-serif;color:var(--link)}.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.no{border-color:var(--no);background:var(--nobg)}.opt.pick{border-color:var(--link);background:var(--tint)}
+.opt em{margin-left:auto;font-style:normal;font-weight:700;white-space:nowrap}.ok em{color:var(--ok)}.no em{color:var(--no)}
+.prog{height:10px;background:var(--tint);border-radius:5px;overflow:hidden;margin:12px 0 28px}.prog i{display:block;height:100%;background:var(--blue)}
+.score{margin:.25em 0 .15em;font:800 clamp(3.4rem,12vw,6rem)/1 Gabarito,sans-serif}
+.res{display:grid;grid-template-columns:minmax(0,1fr) 120px 56px;gap:12px;align-items:center;padding:8px 0}.res .prog{margin:0}
+.card{display:grid;place-items:center;width:100%;min-height:290px;padding:28px;border:0;border-radius:12px;background:var(--blue);color:#fff;cursor:pointer;text-align:center;font:700 clamp(1.5rem,4vw,2.2rem)/1.2 Gabarito,sans-serif}
+.card.back{background:var(--hi);color:var(--hi-ink);font:400 1.25rem/1.5 "Atkinson Hyperlegible",sans-serif}
+</style>
+<main id="app" tabindex="-1" style="outline:0"><div class="wrap" style="padding-block:40px"><h1>IMR531 Electronic Records Management</h1><p>Loading your notes. This page needs JavaScript turned on.</p></div></main>
+<footer><div class="wrap">Revision notes for IMR531 Electronic Records Management, summarised from the lecture notes. Parts marked “Extra” were added to explain terms the slides only name. Your progress is saved only in this browser. <button class="pill" id="reset">Clear my progress</button></div></footer>
+<script>
+/* Notes markup: ==key term==  **bold**  "- " bullet  "1. " numbered  "|" table row  "> " example  "! " exam tip  "+ " extra explanation that is not in the slides
+   Questions: [note section, question, [correct, wrong, wrong, wrong], explanation] or [section, statement, true/false, explanation] */
+const TOPICS = [];
+TOPICS.push({
+title:"Overview of records management", short:"Records management",
+blurb:"Where records management came from, its principles, and what records managers do.",
+take:"Records management controls records from creation to disposal so that they stay secure, lawful and useful as evidence.",
+notes:[
+["History",`
+- **==Ancient Sumeria, around 4,000 B.C.==:** the origin of records management. The Sumerians established the ==first known archives== to preserve information and evidence of their activities.
+- Early archives recorded ==transactions, legal matters and administrative details==.
+- **After ==World War II==:** an ==explosion of paper records== required better systems for managing and retaining records.
+- The development of archives in this period laid the groundwork for ==modern records management==.`],
+["Eight principles and practices",`
+| Principle | What to do |
+| ==Data security and privacy== | Protect data against cyberattacks; respond quickly to security alerts |
+| ==Data capture and maintenance== | Capture essential information accurately and quickly; keep records from creation to disposal; consider ==centralised storage== |
+| ==Access control== | Limit user access; set permissions by ==role and duty== |
+| ==Lifecycle management== | Decide what happens to old data: archiving, disposal or privacy storage |
+| ==Complying with law== | Follow the rules; disobedience can have serious consequences |
+| ==Understanding context== | Consider why and how records were created, not only the data in them |
+| ==Evidence and accountability== | Records demonstrate corporate operations, so keep them accurate for ==transparency== |
+| ==Continuous improvement== | Review practices regularly; adjust to new needs and technology |
+> A clinic lets doctors open medical records but lets reception staff see only appointment details. This is access control by role and duty.
+! In an exam answer, name the principle, explain it, then give a workplace example.`],
+["Roles and functions: managing records",`
+- Manage both ==computer and paper-based== information.
+- Establish, manage, review and document ==records systems==.
+- Create and implement efficient ==recordkeeping systems==.
+- Find the best records management ==tools==.
+- Preserve company history and ==institutional memory==.`],
+["Roles and functions: retention and disposal",`
+- ==Analyse (appraise)== records for value, relevance and disposal.
+- Set ==retention schedules== that meet legal and organisational requirements.
+- Dispose of files according to the ==disposal schedule==.
+> Before clearing a storeroom, a records officer checks the disposal schedule instead of deciding based on how old the files look.`],
+["Roles and functions: policy and standards",`
+- Establish records management ==policies== for the organisation.
+- Advise on and carry out new records management and ==classification== policies.
+- ==Assign== records management duties.
+- Set up ==procedures and rules==.
+- Manage records according to best practice and the standard ==ISO 15489==.
+- Comply with laws.
+! Do not mix the standards. ==ISO 15489== is for records management in general. ==ISO 16175== (Topic 4) is for software that manages digital records.`]
+],
+sort:{q:"Which principle does each action show?",cats:["Security","Access control","Law","Improvement"],items:[
+["Responding quickly to a cyberattack alert",0],["Letting only HR staff open personnel files",1],["Following the rules that apply to records",2],["Reviewing procedures every year",3],["Giving permissions by job role",1],["Updating practices for new technology",3],["Protecting stored data from hackers",0],["Avoiding penalties by obeying regulations",2]]},
+quiz:[
+[0,"Where do the origins of records management trace back to?",["Ancient Sumeria","Ancient Rome","Ancient Egypt","Ancient China"],"The Sumerians set up the first known archives around 4,000 B.C."],
+[0,"What event led to an explosion of paper records and better systems to manage them?",["World War II","World War I","The Industrial Revolution","The launch of the Internet"],"The surge after World War II laid the groundwork for modern records management."],
+[0,"What did early Sumerian archives mainly record?",["Transactions, legal matters and administration","Poems, songs and stories for young children","Maps, star charts and records of the weather","Medical research and scientific experiments"],"They preserved information and evidence of activities."],
+[1,"Limiting permissions by role and duty is an example of:",["Access control","Data capture","Continuous improvement","Records disposal"],"Access control restricts which users can reach which records."],
+[1,"Why should you consider how and why a record was created?",["To gain its context and meaning","To reduce its storage size","To speed up its destruction","To change its original content"],"Records need context, not only data."],
+[1,"Which principle is served by keeping accurate records to show corporate operations?",["Evidence and accountability","Data capture and maintenance","Continuous improvement","Access control"],"Records demonstrate what the organisation did, which supports transparency."],
+[1,"What are the options for old data under lifecycle management?",["Archiving, disposal or privacy storage","Printing, binding or public display","Editing, renaming or duplication","Selling, lending or giving it away"],"Decide what happens to data that is no longer active."],
+[1,"Once a records management system is set up, its practices should never change.",false,"Continuous improvement means reviewing regularly and adjusting to new needs and technology."],
+[2,"Records managers deal only with electronic records.",false,"They manage both computer and paper-based information."],
+[2,"Preserving company history helps an organisation keep its:",["Institutional memory","Market share","Network speed","Staff turnover"],"Records preserve institutional memory."],
+[3,"What must records managers follow when disposing of files?",["The disposal schedule","The size of each file","The user's preference","The colour of the folder"],"Disposal must follow the approved schedule."],
+[3,"Retention schedules are set to meet which requirements?",["Legal and organisational","Personal and social","Artistic and cultural","Marketing and sales"],"Both the law and the organisation's needs decide how long to keep records."],
+[4,"Which standard is named for managing records according to best practice?",["ISO 15489","ISO 16175","ISO 9001","ISO 27001"],"ISO 15489 is the general records management standard named in Notes 1."],
+[4,"Which task belongs to the policy role of records management?",["Setting up procedures and rules","Repairing the office printers","Designing the company's logo","Recruiting new sales managers"],"The policy role covers policies, duties, procedures and standards."]
+],
+written:[
+["Explain five principles and practices of records management.",["Names five principles","Explains each in one or two sentences","Uses workplace examples","Correct terms, such as access control and accountability"],"Security and privacy: records must be protected from cyberattacks, and alerts answered quickly. Access control: permissions are limited by role and duty, so only HR opens personnel files. Lifecycle management: the organisation decides whether old data is archived, disposed of or kept in privacy storage. Legal compliance: records must be managed under the rules, because failure can have serious consequences. Evidence and accountability: accurate records demonstrate operations and support transparency. Together these keep records secure, lawful and trustworthy."],
+["Describe the roles and functions of records management in an organisation.",["Manages both paper and electronic information","Establishes and reviews records systems","Appraisal, retention schedules and disposal","Policies, duties, procedures and ISO 15489","Preserves institutional memory and supports legal compliance"],"Records management handles both paper and computer-based information. It establishes, manages, reviews and documents records systems and selects suitable tools. It analyses records for value and relevance, sets retention schedules that meet legal and organisational requirements, and disposes of files according to the disposal schedule. It also sets policies, assigns duties and creates procedures in line with ISO 15489. Finally, it preserves company history and institutional memory and helps the organisation comply with the law."]
+]});
+TOPICS.push({
+title:"Electronic records: concept, lifecycle and the continuum", short:"Concept, lifecycle and RCM",
+blurb:"What happens to electronic records, what makes them trustworthy, and the Records Continuum Model.",
+take:"The lifecycle sees records passing through stages. The continuum sees them as connected and always becoming.",
+notes:[
+["The concept of electronic records",`
+Five activities:
+1. ==Creation and receipt==: documents, emails and other data are included.
+2. ==Usage and modification==: records are accessed, updated and maintained for business processes.
+3. ==Records storage==: records are organised and stored securely to maintain their ==authenticity==.
+4. ==Records disposition==: the disposal schedule is monitored to ==optimise storage space== and meet regulatory standards.
+5. ==Archiving==: valuable records are preserved by moving them to archives or historical collections.`],
+["Characteristics of records",`
+| Characteristic | Meaning |
+| ==Reliability== | The record is trustworthy as proof and memory of activities, and represents the facts accurately |
+| ==Authenticity== | The record is ==what it purports to be== and is free from tampering or corruption |
+| ==Originality== | The record is legitimate, fully identifiable and has the authority to be declared authentic |
+| ==Integrity== | The record is ==complete and unaltered== |
+**For electronic records, the slides list:** ==authentic, static, unique, authoritative==.
++ **Static** means the content is fixed and does not keep changing. **Unique** means the record can be told apart from any other. **Authoritative** means it can be relied on as the official evidence.
+! Authenticity asks "Is it genuine?" Integrity asks "Is it complete and unchanged?" Reliability asks "Can I trust what it says?"`],
+["Lifecycle of an electronic record",`
+A cycle of four stages:
+1. ==Creation==
+2. ==Distribution and use==
+3. ==Maintenance and disposition==
+4. ==Preservation==
+> A purchase order is created in the finance system, sent to the supplier and used by staff, stored until its retention period ends, then disposed of or preserved if it has lasting value.`],
+["Records Continuum Model: background",`
+The ==Records Continuum Model (RCM)== helps us understand how people keep records in ==different settings and over time==.
+- Created in the ==1990s== to help manage digital information and records.
+- Developed by ==Frank Upward, Sue McKemmish and Livia Iacovino==.
+- It takes a ==holistic and proactive== view: records are always "becoming" and are used in many contexts.`],
+["RCM: six key principles",`
+| Principle | Meaning |
+| ==Continuum perspective== | Records exist along a continuum, not as isolated phases; activities are interconnected |
+| ==Dynamic and contextual nature== | Records evolve as contexts change: ==organisational culture, technology and legal requirements== |
+| ==Recordkeeping as social action== | A social practice of people, processes and systems that creates ==evidence and memory== |
+| ==Post-custodial approach== | Challenges the traditional lifecycle; manages records ==beyond their initial creation== |
+| ==Multiple dimensions and axes== | Four dimensions intersect with four axes |
+| ==Integrated roles== | ==Archivists and records managers== collaborate |`],
+["RCM: four dimensions and four axes",`
+[[RCM]]
+| Dimension | What happens |
+| 1. ==Create== | Business actions occur and records begin. Documents exist in versions. ==Pre-creation control==: design systems before records exist. |
+| 2. ==Capture== | Records are captured into systems, ==metadata== and context are added, and records are selected for archival purposes. |
+| 3. ==Organise== | Classification and arrangement, ==retention and disposal schedules==, collaboration between records managers and archivists. |
+| 4. ==Pluralise== | Records are used ==beyond their original purpose==, for example reusing government information (EU Public Sector Information Directive). |
+**Four axes:** ==evidential, transactional, recordkeeping, identity==.
++ In Upward's model, each axis has one point per dimension. **Recordkeeping:** document, record, archive, archives. **Evidential:** trace, evidence, corporate or individual memory, collective memory. **Transactional:** transaction, activity, function, purpose. **Identity:** actor, work unit, organisation, institution.
+! Remember the dimensions from the centre outwards: Create, Capture, Organise, Pluralise.`],
+["Lifecycle compared with continuum",`
+| | Lifecycle | Continuum |
+| View | Records pass through ==separate stages== | Records are ==connected== across time and settings |
+| Control starts | At creation | ==Before creation==, in system design |
+| Roles | Often split between records managers and archivists | ==Integrated== roles |
+| Use | Focus on current then archival use | Many uses in many contexts at the same time |
++ This comparison is put together from the lecturer's comments on the slides. Use it to answer "compare and contrast" questions.`]
+],
+sort:{q:"Which RCM dimension does each activity belong to?",cats:["Create","Capture","Organise","Pluralise"],items:[
+["A business action produces a document",0],["Adding metadata when a record enters the system",1],["Setting retention and disposal schedules",2],["The public reusing government information",3],["Designing the system before records exist",0],["Classifying records by content and purpose",2],["Selecting records for archival purposes",1],["Using records beyond their original purpose",3]]},
+quiz:[
+[0,"What is the main reason for monitoring the disposal schedule?",["Optimise storage and meet regulatory standards","Increase the number of copies kept by users","Allow staff to edit the oldest records freely","Move every single record into the archives"],"Disposal frees storage and keeps the organisation compliant."],
+[0,"Moving valuable records to historical collections is called:",["Archiving","Modification","Receipt","Destruction"],"Archiving preserves records that have lasting value."],
+[1,"A record that is what it purports to be and is free from tampering has:",["Authenticity","Originality","Usability","Accessibility"],"Authenticity is about being genuine."],
+[1,"A record that is complete and unaltered has:",["Integrity","Reliability","Originality","Interoperability"],"Integrity means nothing is missing and nothing has been changed."],
+[1,"Which list matches the slide's characteristics for electronic records?",["Authentic, static, unique, authoritative","Active, shared, flexible, temporary","Creative, dynamic, common, informal","Private, printed, simple, editable"],"The records management list is reliability, authenticity, originality and integrity."],
+[2,"Which is the correct order of the electronic record lifecycle?",["Creation, distribution and use, maintenance and disposition, preservation","Creation, preservation, distribution and use, maintenance and disposition","Distribution and use, creation, preservation, maintenance and disposition","Creation, maintenance and disposition, preservation, distribution and use"],"The slide shows a cycle that starts with creation."],
+[3,"When was the Records Continuum Model created?",["1990s","1940s","1970s","2010s"],"It was created to help manage digital information and records."],
+[3,"Who developed the Records Continuum Model?",["Upward, McKemmish and Iacovino","Gilster, Siemens and Ng","Schellenberg, Jenkinson and Cook","Berners-Lee, Turing and Shannon"],"Frank Upward, Sue McKemmish and Livia Iacovino."],
+[4,"The post-custodial approach challenges which idea?",["The traditional records lifecycle","The use of metadata in systems","The need for legal compliance","The role of organisational culture"],"It calls for ongoing management beyond the create, use, archive, destroy sequence."],
+[4,"\"Recordkeeping as social action\" means recordkeeping:",["Involves people, processes and systems","Happens only on social media websites","Is a hobby shared by a few archivists","Should be controlled by one computer"],"It creates evidence and memory, not only stored documents."],
+[5,"What is the correct order of RCM dimensions, from the centre outwards?",["Create, capture, organise, pluralise","Capture, create, pluralise, organise","Create, organise, capture, pluralise","Organise, capture, create, pluralise"],"Create is the innermost ring and pluralise is the outermost."],
+[5,"Which set lists the four axes of the RCM?",["Evidential, transactional, recordkeeping, identity","Create, capture, organise, pluralise","Reliability, authenticity, integrity, usability","Legal, financial, historical, administrative"],"Create, capture, organise and pluralise are the dimensions."],
+[5,"In which dimension are metadata and context added to records?",["Capture","Create","Organise","Pluralise"],"Capture brings records into systems with metadata."],
+[5,"Reusing government information for innovative purposes is an example of:",["Pluralise","Capture","Create","Organise"],"Pluralise takes records into wider contexts, such as under the EU directive."],
+[6,"The RCM treats creation, use and archiving as isolated phases.",false,"It sees them as interconnected along a continuum. Separate stages describe the lifecycle view."]
+],
+written:[
+["Explain the four characteristics of a record and why they matter.",["Reliability: trustworthy representation of facts","Authenticity: what it purports to be","Originality: identifiable and legitimate","Integrity: complete and unaltered","Importance as evidence, with an example"],"Reliability means a record can be trusted to represent the facts. Authenticity means it is what it purports to be and is free from tampering. Originality means it is legitimate, fully identifiable and has the authority to be declared authentic. Integrity means it is complete and unaltered. These matter because records are used as evidence. For example, if a signed contract has a missing page or was edited later, the organisation cannot rely on it in a dispute."],
+["Discuss the key principles of the Records Continuum Model.",["Origin: 1990s; Upward, McKemmish and Iacovino","Continuum perspective","Dynamic and contextual nature","Recordkeeping as social action","Post-custodial approach","Multiple dimensions and axes","Integrated roles"],"The RCM was created in the 1990s by Frank Upward, Sue McKemmish and Livia Iacovino to help manage digital records. Its continuum perspective sees records as interconnected, not as isolated phases. Records are dynamic: culture, technology and law shape them over time. Recordkeeping is a social action involving people, processes and systems that creates evidence and memory. The post-custodial approach challenges the traditional lifecycle and calls for ongoing management. The model uses four dimensions (create, capture, organise, pluralise) that intersect with four axes (evidential, transactional, recordkeeping, identity). Finally, it integrates the roles of archivists and records managers."],
+["Compare the records lifecycle with the Records Continuum Model.",["Lifecycle: stages in sequence","Continuum: interconnected dimensions","When control begins","Roles of archivists and records managers","A conclusion or example for digital records"],"The lifecycle describes a record moving through stages: creation, distribution and use, maintenance and disposition, and preservation. The continuum sees the same activities as connected, so a record can be current, reused and archival at once. Lifecycle control begins at creation, while the RCM includes pre-creation control through system design. The lifecycle often separates records managers from archivists, while the RCM asks them to work together. The continuum suits digital records well, because metadata, access and preservation must be planned before a record exists."]
+]});
+
+TOPICS.push({
+title:"Records, information, EDMS and ERMS", short:"EDMS and ERMS",
+blurb:"How records differ from information, and how the two types of system differ.",
+take:"An EDMS supports everyday use and editing. An ERMS protects records through their whole lifecycle.",
+notes:[
+["Records and information",`
+The slide shows a pyramid. ==Information== is the wide base, ==records== are in the middle and ==archives== are the small top.
+| Level | Meaning |
+| ==Information== | Data that has been ==processed or organised== so that it answers a question or resolves uncertainty |
+| ==Records== | A ==subset of information==: evidence of events as they happened, ==without interpretation or commentary==, needing formal control and management |
+| ==Archives== | The top of the pyramid |
++ **Archives** are the small share of records kept permanently because of their enduring value (see Topic 4). So all archives are records, and all records are information, but not all information is a record.
+> A lunch menu email is information. A signed supplier contract is a record. The company's founding documents are kept as archives.
+! The slide says records have long-term value. In practice, retention periods differ from record to record and follow the retention schedule.`],
+["What is an EDMS?",`
+An ==Electronic Document Management System (EDMS)== is a software application that manages and arranges documents across an organisation, ==whether or not they have been designated as records==.
+- Supports creation, usage and disposal of digital documents to ==streamline operations==.
+- Not limited to documents.
+- Allows ==modification and several versions==.
+- Owners ==can delete== their documents.
+- Retention and disposal ==may== be included.
+- **Main purpose:** ==regular use== of existing documents for business or information.`],
+["What is an ERMS?",`
+An ==Electronic Records Management System (ERMS)== is a software application that lets an organisation allocate a ==distinct life cycle== to different components of its data.
+- Acquires and administers electronic documents needed for ==recordkeeping purposes==.
+- ==No editing or revision== once a document is declared a record.
+- Safeguards against any ==alteration==.
+- ==Strict retention rules==; following the disposal schedule is ==compulsory==.
+- **Main purpose:** a ==secure repository== for long-term preservation and retrieval of significant corporate records.`],
+["EDMS and ERMS compared",`
+| Aspect | EDMS | ERMS |
+| Manages | Documents, declared as records or not | Declared records |
+| Editing | ==Allowed==, several versions | ==Not allowed== after declaration |
+| Deletion | ==By owners== | Controlled by the disposal schedule |
+| Retention | ==Optional== (may be included) | ==Compulsory== and strict |
+| Focus | ==Immediate use and editing== | ==Long-term storage== and administration |
+| Goal | Support daily business | Secure, trustworthy repository |
+**Similarity:** ==both handle documents== and both can deal with disposal. An ERMS adds safeguards against deletion and alteration.
+> A team drafts a policy in the EDMS through five versions. The approved final policy is declared a record in the ERMS, and nobody can edit it.
+! A quick test: "Can the owner still edit or delete it?" Yes suggests EDMS. No suggests ERMS.`]
+],
+sort:{q:"EDMS or ERMS?",cats:["EDMS","ERMS"],items:[
+["Owners can delete their own files",0],["Content is locked after declaration",1],["Several versions of a draft exist",0],["The disposal schedule is compulsory",1],["Supports everyday use of documents",0],["Secure repository for long-term preservation",1],["Retention may be included",0],["Safeguards against alteration",1]]},
+quiz:[
+[0,"In the pyramid, which level is the largest?",["Information","Records","Archives","Metadata"],"Information is the base, records are a subset, and archives are the top."],
+[0,"How is information defined?",["Data processed or organised to answer a question","Evidence that is kept forever by an archive","Raw figures that have not yet been arranged","A file that can no longer be edited or deleted"],"Information resolves uncertainty."],
+[0,"All information in an organisation is automatically a record.",false,"Records are only a subset of information. They need formal control and management."],
+[1,"What does EDMS stand for?",["Electronic Document Management System","Electronic Data Maintenance Software","Enterprise Digital Metadata Service","External Document Monitoring System"],"It manages documents across an organisation."],
+[1,"An EDMS manages documents:",["Whether or not they are designated as records","Only after they have been declared as records","Only if they will be kept in national archives","Only when they are scanned from paper copies"],"It covers documents regardless of official record status."],
+[1,"What is the main purpose of an EDMS?",["Regular use of documents for business","Permanent storage of national archives","Protection of records from any alteration","Destruction of records by a legal schedule"],"The focus is immediate, everyday use."],
+[2,"What happens once a document is declared a record in an ERMS?",["It can no longer be edited or revised","Its owner may delete it at any time","It is sent back to the EDMS for editing","It is published for everyone to read"],"An ERMS safeguards against alteration."],
+[2,"In an ERMS, following the disposal schedule is:",["Compulsory","Optional","Decided by file owners","Not possible"],"Strict retention rules are crucial in an ERMS."],
+[2,"Which best describes the main goal of an ERMS?",["A secure repository for long-term preservation","A shared workspace for drafting new documents","A tool for designing posters and presentations","A messaging channel for urgent announcements"],"It also supports retrieval of significant corporate records."],
+[3,"Your team needs to co-write a proposal with many versions. Which system fits best?",["EDMS","ERMS","Neither system","An archive"],"An EDMS allows modification and several versions."],
+[3,"A company must prove that a signed contract was never changed. Which system fits best?",["ERMS","EDMS","A shared drive","An email inbox"],"The ERMS prevents changes after declaration."],
+[3,"Which statement is true of both systems?",["Both handle documents","Both block all editing","Both let owners delete","Both ignore disposal"],"They differ in focus, but both handle documents."],
+[3,"Retention may be incorporated in an EDMS but is compulsory in an ERMS.",true,"This is one of the clearest differences between the two."]
+],
+written:[
+["Differentiate between an EDMS and an ERMS.",["Definition of each","Editing and versions","Deletion","Retention and disposal","Main purpose","An example"],"An EDMS manages documents across an organisation whether or not they are records. An ERMS manages records needed for recordkeeping and gives them a distinct life cycle. An EDMS allows editing and several versions, while an ERMS blocks changes once a record is declared. Owners can delete documents in an EDMS, but an ERMS protects records and requires disposal by schedule. Retention may be included in an EDMS but is strict and compulsory in an ERMS. The EDMS focuses on daily use, while the ERMS is a secure long-term repository. For example, a policy is drafted in the EDMS, and its approved version is declared in the ERMS."],
+["Explain the relationship between information, records and archives.",["Information: processed or organised data","Records: a subset that is evidence","Archives: the top of the pyramid","Uses the pyramid idea","An example of each"],"The three form a pyramid. Information is the base: data processed or organised to answer a question. Records are a subset: evidence of events as they happened, needing formal control. Archives are the smallest group at the top: records kept because of enduring value. For example, a general staff notice is information, a signed employment contract is a record, and the documents that founded the organisation may become archives."]
+]});
+TOPICS.push({
+title:"ISO 16175, metadata and archiving", short:"ISO 16175 and metadata",
+blurb:"The standard for software that manages records, plus metadata, archiving and e-record qualities.",
+take:"Good software captures, protects, retains and shares records, with metadata proving what they are.",
+notes:[
+["ISO and ISO 16175",`
+==ISO== is the ==International Organization for Standardization==, a worldwide federation of national standards bodies. International Standards are normally prepared by ISO ==technical committees==.
+| Part | Covers |
+| ==ISO 16175-1:2020== | ==Functional requirements== and guidance for any application that manages digital records |
+| ==ISO/TS 16175-2:2020== | Guidance for ==selecting, designing, implementing and maintaining== software for managing records |
+! Part 1 is **what** the software must do. Part 2 is **how** to choose, build and run it. The "TS" means Technical Specification.`],
+["Why ISO 16175 is important",`
+- Managing digital records, through ==high-level functional requirements==
+- ==Interoperability==
+- ==Review and compliance==
+- ==Design specification==
+- ==Better management==
++ **Interoperability** means different systems can exchange records and use them correctly.`],
+["Five benefits of managing records",`
+ISO 16175-1 says managing records facilitates:
+1. ==Efficiency==: information is available when needed for decisions and operations, and can be reused for innovation.
+2. ==Sound use of financial resources==: non-current records are disposed of on time.
+3. ==Accountability==: complete and authoritative records of business functions exist.
+4. ==Compliance==: the organisation can show that legal requirements were met.
+5. ==Risk mitigation==: manages the risk of unlawful loss or destruction, ==over-retention== and unauthorised access.
+> Keeping customer files for 20 years when the schedule says 7 is over-retention. It costs storage and increases the damage of a leak.`],
+["Four key outcome areas",`
+| Outcome area | Includes |
+| ==Records capture and classification== | Creation, capture and import; metadata capture; records classification; managing business classification schemes |
+| ==Records retention and disposition== | Retention, review, transfer and destruction; migration and export |
+| ==Records integrity and maintenance== | Authenticity and security; storage, reporting and metadata management |
+| ==Records discovery, use and sharing== | Search, retrieval, presentation, use and interoperability; access restrictions and permissions; duplication, extraction and redaction |
++ **Redaction** means hiding sensitive parts of a record before sharing it. **Migration** means moving records to a newer system or format.`],
+["Metadata",`
+==Records metadata== is ==structured information== that ==identifies, authenticates and contextualises== records. It also describes the ==people, processes and systems== that create, manage, maintain and use them, and the ==policies== that govern them.
+- Some metadata is captured ==at the point of creation==.
+- Metadata ==continues to accrue== over the life of the record.
+The lecturer compares records to ==biological organisms==: they change and gather history as they live.
+> A report's metadata may include title, author, date created, department and classification. Later it gains access logs, a transfer date and a disposal decision.`],
+["Archiving",`
+The word means different things to different groups:
+| Community | Meaning of archiving |
+| ==IT== | Moving older data to ==offline storage== |
+| ==Records management== | Identifying records of ==enduring value== and actively managing them so they stay authentic, reliable, complete and usable |
+! This is a common trap. For IT, archiving is about **storage**. For records management, it is about **value and long-term trust**.`],
+["Characteristics of e-records",`
+| Characteristic | Question it answers |
+| ==Authenticity== | Is it what it claims to be? |
+| ==Reliability== | Does it represent the facts accurately? |
+| ==Integrity== | Is it complete and unaltered? |
+| ==Usability== | Can it be found, opened and understood? |
++ The usability explanation is based on ISO 15489. A file in a dead format may be genuine but not usable.
+! Notes 2 lists originality. Notes 4 lists usability instead. Check which slide the question refers to.`],
+["Characteristics of business applications",`
+Applications that manage records should be:
+- ==Secure==
+- ==Compliant== (the slide says "Compliance")
+- ==Comprehensive==
+- ==Systematic==
++ The slide gives only the names. In ISO 15489 terms: **secure** systems prevent unauthorised access, change or destruction; **compliant** systems meet legal and business requirements; **comprehensive** systems manage all required records; **systematic** systems create and manage records routinely, by design.
+> A university system that needs a login, follows the retention schedule, covers every faculty and captures each form automatically shows all four.`]
+],
+sort:{q:"Which ISO 16175 outcome area does each function belong to?",cats:["Capture","Retention","Integrity","Discovery"],items:[
+["Assigning a classification to a new record",0],["Destroying records when their period ends",1],["Keeping records authentic and secure",2],["Searching for and retrieving a record",3],["Redacting a name before sharing",3],["Migrating records to a new system",1],["Importing records with their metadata",0],["Storage reporting and metadata management",2]]},
+quiz:[
+[0,"What is ISO?",["A worldwide federation of national standards bodies","A software company that sells records systems","A government department in charge of archives","A university that trains professional archivists"],"ISO stands for the International Organization for Standardization."],
+[0,"Which part of ISO 16175 covers functional requirements for applications managing digital records?",["Part 1","Part 2","Both parts equally","Neither part"],"Part 2 gives guidance on selecting, designing, implementing and maintaining software."],
+[0,"A team is choosing and implementing records software. Which document guides that process?",["ISO/TS 16175-2","ISO 16175-1","ISO 9001","ISO 15489-1"],"Part 2 covers selection, design, implementation and maintenance."],
+[1,"Which is listed as a reason ISO 16175 is important?",["Interoperability","Advertising","Entertainment","Recruitment"],"Others: functional requirements, review and compliance, design specification, better management."],
+[2,"Timely disposal of non-current records mainly supports:",["Sound use of financial resources","Creation of authoritative records","Reuse of information and innovation","Demonstrating legal requirements"],"Not storing unneeded records saves money."],
+[2,"Keeping records much longer than the schedule requires is called:",["Over-retention","Interoperability","Redaction","Migration"],"Over-retention is one of the risks that managing records reduces."],
+[3,"Which is one of the four key outcome areas in ISO 16175-1?",["Records integrity and maintenance","Records printing and binding","Records pricing and marketing","Records translation and editing"],"The others: capture and classification; retention and disposition; discovery, use and sharing."],
+[3,"Access restrictions and permissions belong to which outcome area?",["Records discovery, use and sharing","Records capture and classification","Records retention and disposition","Records integrity and maintenance"],"In the diagram they sit with search, use, duplication and redaction."],
+[3,"Migration and export belong to which outcome area?",["Records retention and disposition","Records capture and classification","Records integrity and maintenance","Records discovery, use and sharing"],"They are grouped with retention, review, transfer and destruction."],
+[4,"What does records metadata do?",["Identifies, authenticates and contextualises records","Replaces the content of records after a set period","Compresses records so that they need less storage","Deletes records when nobody has opened them"],"It is structured information about records and those who create and use them."],
+[4,"All metadata is captured at creation and never changes.",false,"Some is captured at creation, but it continues to accrue over the life of the record."],
+[5,"What does \"archiving\" often mean in IT communities?",["Moving older data to offline storage","Finding records of enduring value","Destroying records under a schedule","Declaring documents as records"],"Records management uses the word for managing records of enduring value."],
+[5,"In records management, archiving focuses on records that:",["Have enduring value","Are the largest in size","Were created most recently","Have no assigned owner"],"They are actively managed so they stay authentic, reliable, complete and usable."],
+[6,"A genuine file cannot be opened because its format is dead. Which characteristic is missing?",["Usability","Authenticity","Integrity","Reliability"],"The record exists and is genuine, but nobody can use it."],
+[7,"Which four characteristics should business applications have when managing records?",["Secure, compliant, comprehensive, systematic","Simple, colourful, portable, inexpensive","Authentic, static, unique, authoritative","Create, capture, organise, pluralise"],"Authentic, static, unique and authoritative describe electronic records themselves."]
+],
+written:[
+["Explain five benefits of managing records according to ISO 16175-1.",["Efficiency","Sound use of financial resources","Accountability","Compliance","Risk mitigation","A short explanation of each"],"Efficiency: information is readily available for decisions and operations and can be reused for innovation. Sound use of financial resources: non-current records are disposed of on time, which saves storage costs. Accountability: complete and authoritative records show how business functions were carried out. Compliance: the organisation can demonstrate that legal requirements were met. Risk mitigation: it manages risks of unlawful loss or destruction, over-retention and unauthorised access."],
+["Discuss the role of metadata in electronic records.",["Defines metadata as structured information","Identifies, authenticates and contextualises","Covers people, processes, systems and policies","Captured at creation and continues to accrue","An example"],"Records metadata is structured information that identifies, authenticates and contextualises records. It also describes the people, processes and systems that create, manage and use them, and the policies that govern them. Some is captured at creation, such as title, author and date. More accrues over the record's life, such as access history, transfers and disposal decisions. For example, if a contract is questioned, its metadata can show who created it, when, and whether it was changed, which supports its authenticity."],
+["Explain how \"archiving\" differs between IT and records management.",["IT: moving older data to offline storage","Records management: enduring value","Active, sustainable management","Authenticity, integrity, reliability and usability","An example or consequence"],"In IT, archiving often means moving older data to offline storage, mainly to free space. In records management, it means identifying records of enduring value and actively managing them so they remain authentic, reliable, complete and usable. An IT team may archive all emails older than two years, whatever their value. A records manager would keep only those of enduring value, with metadata and controls. If the two groups do not agree on the meaning, important records may be stored but become unusable or untrustworthy."]
+]});
+const CARDS = [
+[["First known archives","Established by the Sumerians in ancient Sumeria, around 4,000 B.C."],["After World War II","An explosion of paper records led to modern records management."],["Access control","Limiting access and permissions by role and duty."],["Lifecycle management","Deciding what happens to old data: archiving, disposal or privacy storage."],["Evidence and accountability","Accurate records demonstrate corporate operations and support transparency."],["Retention schedule","Sets how long to keep records, based on legal and organisational requirements."],["ISO 15489","The standard for managing records according to best practice."],["Institutional memory","The organisation's history, preserved through its records."]],
+[["Five activities of e-records","Creation and receipt; usage and modification; storage; disposition; archiving."],["Reliability","The record can be trusted as proof and represents the facts accurately."],["Authenticity","The record is what it purports to be and is free from tampering."],["Originality","The record is legitimate, fully identifiable and can be declared authentic."],["Integrity","The record is complete and unaltered."],["Lifecycle: four stages","Creation; distribution and use; maintenance and disposition; preservation."],["RCM developers","Frank Upward, Sue McKemmish and Livia Iacovino, in the 1990s."],["RCM: four dimensions","Create, capture, organise, pluralise."],["RCM: four axes","Evidential, transactional, recordkeeping, identity."],["RCM: six principles","Continuum perspective; dynamic and contextual; social action; post-custodial; dimensions and axes; integrated roles."],["Post-custodial approach","Challenges the traditional lifecycle and manages records beyond their initial creation."],["Pluralise","Using records in contexts beyond their original purpose."]],
+[["Information","Data processed or organised to answer a question or resolve uncertainty."],["Record","A subset of information: evidence of events, needing formal control."],["EDMS","Manages documents, whether or not they are records. Allows editing, versions and deletion by owners."],["ERMS","Manages declared records. No editing, strict retention, long-term secure repository."],["Declared record","A document accepted as a record in an ERMS. It cannot be edited or revised afterwards."],["Retention: EDMS and ERMS","EDMS: may be included. ERMS: compulsory."],["Pyramid order","Information at the base, records in the middle, archives at the top."]],
+[["ISO","International Organization for Standardization, a worldwide federation of national standards bodies."],["ISO 16175-1:2020","Functional requirements for any application that manages digital records."],["ISO/TS 16175-2:2020","Guidance for selecting, designing, implementing and maintaining records software."],["Five benefits of managing records","Efficiency, sound use of finances, accountability, compliance, risk mitigation."],["Four key outcome areas","Capture and classification; retention and disposition; integrity and maintenance; discovery, use and sharing."],["Records metadata","Structured information that identifies, authenticates and contextualises records."],["Archiving in IT","Moving older data to offline storage."],["Archiving in records management","Identifying records of enduring value and actively managing them for the long term."],["E-record characteristics (Notes 4)","Authenticity, reliability, integrity, usability."],["Business application characteristics","Secure, compliant, comprehensive, systematic."],["Over-retention","Keeping records longer than required, which adds cost and risk."]]
+];
+
+</script>
+<script>
+{
+const app=document.getElementById('app'),KEY='imr531';
+let S={done:{},best:{},wrong:{},known:{},text:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const BANK=TOPICS.flatMap((t,ti)=>t.quiz.map((q,qi)=>({id:ti+'-'+qi,t:ti,sec:q[0],q:q[1],tf:!Array.isArray(q[2]),opts:Array.isArray(q[2])?q[2]:null,ans:Array.isArray(q[2])?q[2][0]:(q[2]?'True':'False'),why:q[3]})));
+
+/* notes markup to HTML */
+const inline=s=>esc(s).replace(/==(.+?)==/g,'<mark>$1</mark>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+function md(src){let out='',mode='',buf=[];
+  const flush=()=>{if(!buf.length)return;
+    if(mode==='ul'||mode==='ol')out+=`<${mode}>${buf.map(x=>`<li>${inline(x)}</li>`).join('')}</${mode}>`;
+    if(mode==='t'){const r=buf.map(x=>x.replace(/^\||\|$/g,'').split('|').map(c=>inline(c.trim())));out+=`<div class="tw"><table><thead><tr>${r[0].map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${r.slice(1).map(x=>`<tr>${x.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+    buf=[];mode=''};
+  const push=(m,v)=>{if(mode!==m)flush();mode=m;buf.push(v)};
+  for(const l of src.trim().split('\n')){let m;
+    if(l.startsWith('- '))push('ul',l.slice(2));
+    else if(m=l.match(/^\d+\. (.*)/))push('ol',m[1]);
+    else if(l.startsWith('|'))push('t',l);
+    else{flush();
+      if(l.startsWith('> '))out+=`<div class="eg"><b>Example:</b> ${inline(l.slice(2))}</div>`;
+      else if(l.startsWith('! '))out+=`<div class="tip"><b>Exam tip:</b> ${inline(l.slice(2))}</div>`;
+      else if(l.startsWith('+ '))out+=`<div class="xt"><b>Extra, not in the slides:</b> ${inline(l.slice(2))}</div>`;
+      else if(l==='[[RCM]]')out+='<div class="rcm"></div>';
+      else if(l.trim())out+=`<p>${inline(l)}</p>`}}
+  flush();return out}
+
+const doneCount=i=>TOPICS[i].notes.filter((_,j)=>S.done[i+'-'+j]).length;
+const wrongs=()=>BANK.filter(q=>S.wrong[q.id]);
+
+/* HOME */
+const POS=[[17,22],[83,22],[83,78],[17,78]];
+function home(){
+  const next=TOPICS.findIndex((t,i)=>doneCount(i)<t.notes.length),started=Object.keys(S.done).length>0,n=next<0?0:next;
+  app.innerHTML=`<section class="blue"><div class="wrap"><div class="map">
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${POS.map(([x,y])=>`<path vector-effect="non-scaling-stroke" d="M50 50 Q${(50+x)/2} ${y} ${x} ${y}"/>`).join('')}</svg>
+  <div class="core blue"><h1>Electronic Records Management</h1><p>Four topics of notes, with a quiz, a sorting game and written questions for each.</p><div class="row" style="justify-content:center"><a class="btn hi" href="#topic-${n+1}">${started?'Continue':'Start'} topic ${n+1}</a></div></div>
+  ${TOPICS.map((t,i)=>{const d=doneCount(i),b=S.best[i];return `<a class="node" href="#topic-${i+1}" style="left:${POS[i][0]}%;top:${POS[i][1]}%"><strong>${i+1}. ${t.short}</strong><span><small>${d} of ${t.notes.length} sections done${b!=null?`, best quiz ${b}%`:''}</small><span class="bar" style="display:block;margin-top:6px"><i style="width:${d/t.notes.length*100}%"></i></span></span></a>`}).join('')}
+  </div></div></section>
+  <div class="wrap ways">
+  <section><h2>Cover the key words</h2><p>Open any topic and press “Hide key words”. Say each highlighted term from memory, then tap to check it.</p><a class="btn line" href="#topic-${n+1}">Open notes</a></section>
+  <section><h2>Test yourself</h2><p>${BANK.length} questions with explained answers. Choose your topics, then practise one by one or sit a timed exam.</p><a class="btn line" href="#quiz">Set up a quiz</a></section>
+  <section><h2>Flip the cards</h2><p>${CARDS.flat().length} key terms. Cards you still find hard keep coming back until you know them.</p><a class="btn line" href="#cards">Open flashcards</a></section></div>`}
+
+/* TOPIC */
+function topic(i){const t=TOPICS[i];
+  app.innerHTML=`<section class="blue top"><div class="wrap"><h1>${i+1}. ${t.title}</h1><p>${t.blurb}</p></div></section>
+  <div class="wrap cols"><aside aria-label="On this page"><h3 style="padding:0 10px 8px">On this page</h3>${t.notes.map((s,j)=>`<a href="#" data-go="s${j}" class="${S.done[i+'-'+j]?'done':''}">${s[0]}</a>`).join('')}<a href="#" data-go="sort">Sorting game</a><a href="#" data-go="written">Written questions</a><a href="#" data-go="key">Answer key</a></aside>
+  <article><div class="tool row noprint"><button class="btn line" id="hide" aria-pressed="false">Hide key words</button><button class="btn" id="tq">Quiz on this topic</button></div>
+  ${t.notes.map((s,j)=>`<section class="sec" id="s${j}"><h2>${s[0]}</h2>${md(s[1])}<label class="chk noprint"><input type="checkbox" data-done="${j}" ${S.done[i+'-'+j]?'checked':''}> I know this section</label></section>`).join('')}
+  <section class="sec"><h2>Key takeaway</h2><p style="font-size:1.2rem">${t.take}</p></section>
+  <section class="sec" id="sort"><h2>Sorting game</h2><p>${t.sort.q}</p><div id="sg"></div></section>
+  <section class="sec" id="written"><h2>Written questions</h2><p>Write your answer first. Then open the model answer and tick the points you covered.</p>
+  ${t.written.map((w,k)=>`<div class="item"><h3 style="margin-top:10px">${w[0]}</h3><textarea id="w${i}-${k}" aria-label="Your answer to: ${esc(w[0]).replace(/"/g,'&quot;')}" placeholder="Your answer">${esc(S.text[i+'-'+k]||'')}</textarea><button class="btn line" data-model="${k}" aria-expanded="false">Show model answer</button><div id="m${k}" hidden><p><b>Points to include</b> <span class="muted" data-count></span></p>${w[1].map(p=>`<div><label class="chk" style="font-weight:400"><input type="checkbox" data-pt> ${p}</label></div>`).join('')}<div class="eg"><b>Model answer:</b> ${w[2]}</div></div></div>`).join('')}</section>
+  <section class="sec" id="key"><h2>Answer key</h2><p>All ${t.quiz.length} quiz questions for this topic. Open one to see its answer.</p>${BANK.filter(q=>q.t===i).map((q,k)=>`<details><summary>${k+1}. ${q.tf?'True or false: ':''}${esc(q.q)}</summary><p><b>${esc(q.ans)}</b>. ${esc(q.why)}</p></details>`).join('')}</section>
+  <div class="row" style="padding-top:28px;justify-content:space-between">${i?`<a class="btn line" href="#topic-${i}">Topic ${i}: ${TOPICS[i-1].short}</a>`:'<span></span>'}${i<TOPICS.length-1?`<a class="btn" href="#topic-${i+2}">Topic ${i+2}: ${TOPICS[i+1].short}</a>`:`<a class="btn" href="#quiz">Quiz on all topics</a>`}</div></article></div>`;
+  const art=app.querySelector('article');
+  app.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.go).scrollIntoView()});
+  app.querySelectorAll('.sec').forEach(s=>s.style.scrollMarginTop='132px');
+  app.querySelectorAll('[data-done]').forEach(c=>c.onchange=()=>{const k=i+'-'+c.dataset.done;c.checked?S.done[k]=1:delete S.done[k];save();app.querySelector(`[data-go=s${c.dataset.done}]`).classList.toggle('done',c.checked)});
+  const marks=art.querySelectorAll('mark'),hide=document.getElementById('hide');
+  hide.onclick=()=>{const on=art.classList.toggle('cover');hide.setAttribute('aria-pressed',on);hide.textContent=on?'Show key words':'Hide key words';marks.forEach(m=>{m.classList.remove('show');if(on){m.tabIndex=0;m.setAttribute('role','button');m.setAttribute('aria-label','Hidden key word. Press to reveal.')}else{m.removeAttribute('tabindex');m.removeAttribute('role');m.removeAttribute('aria-label')}})};
+  const flip=m=>{if(!art.classList.contains('cover'))return;const s=m.classList.toggle('show');s?m.removeAttribute('aria-label'):m.setAttribute('aria-label','Hidden key word. Press to reveal.')};
+  marks.forEach(m=>{m.onclick=()=>flip(m);m.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip(m)}}});
+  document.getElementById('tq').onclick=()=>{pending={pool:BANK.filter(q=>q.t===i),mode:'practice',label:t.short,ti:i};location.hash='quiz'};
+  app.querySelectorAll('textarea').forEach((x,k)=>x.oninput=()=>{S.text[i+'-'+k]=x.value;save()});
+  app.querySelectorAll('[data-model]').forEach(b=>b.onclick=()=>{const m=document.getElementById('m'+b.dataset.model);m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden);b.textContent=m.hidden?'Show model answer':'Hide model answer'});
+  t.written.forEach((w,k)=>{const m=document.getElementById('m'+k),p=m.querySelectorAll('[data-pt]'),c=m.querySelector('[data-count]'),u=()=>c.textContent=`(${[...p].filter(x=>x.checked).length} of ${p.length} covered)`;p.forEach(x=>x.onchange=u);u()});
+  sortGame(t.sort);const rc=app.querySelector('.rcm');if(rc)rcm(rc)}
+
+/* Clickable Records Continuum Model */
+function rcm(el){const D=[['Create','Where business actions happen and records begin. Systems are designed before records exist.'],['Capture','Records enter a system. Metadata and context are added, which protects their value as evidence.'],['Organise','Records are classified and arranged. Retention and disposal schedules are set.'],['Pluralise','Records are used by wider society, beyond their original purpose.']],R=[42,82,122,162],Y=[0,-62,-102,-142];
+  el.innerHTML=`<svg viewBox="-255 -190 510 380" role="img" aria-label="Records Continuum Model: four rings, create, capture, organise and pluralise, crossed by four axes">${[3,2,1,0].map(i=>`<circle r="${R[i]}" data-i="${i}"/>`).join('')}<line x1="-162" x2="162"/><line y1="-162" y2="162"/>${D.map((d,i)=>`<text class="d" data-i="${i}" y="${Y[i]+(i?4:-10)}">${d[0]}</text>`).join('')}<text y="-172">Evidential axis</text><text y="182">Recordkeeping axis</text><text x="-192" y="-3">Identity</text><text x="-192" y="13">axis</text><text x="210" y="-3">Transactional</text><text x="210" y="13">axis</text></svg><div><p>Choose a dimension, from the centre outwards.</p><div class="row">${D.map((d,i)=>`<button class="pill" data-i="${i}">${i+1}. ${d[0]}</button>`).join('')}</div><p role="status" style="min-height:5em"></p></div>`;
+  const set=i=>{el.querySelectorAll('[data-i]').forEach(x=>{const on=+x.dataset.i===i;x.classList.toggle('on',on);if(x.tagName==='BUTTON')x.setAttribute('aria-pressed',on)});el.querySelector('[role=status]').innerHTML=`<b>${D[i][0]}.</b> ${D[i][1]}`};
+  el.querySelectorAll('circle,button').forEach(x=>x.onclick=()=>set(+x.dataset.i));set(0)}
+
+function sortGame(g){const box=document.getElementById('sg');let left=g.items.length,first=0;
+  box.innerHTML=shuffle(g.items).map(([txt,c])=>`<div class="item" data-c="${c}"><p>${txt}</p><div class="row">${g.cats.map((x,k)=>`<button class="pill" data-k="${k}">${x}</button>`).join('')}</div></div>`).join('')+`<p id="sgr" role="status"><b>${left} left to sort</b></p><button class="btn line" id="again">Shuffle and restart</button>`;
+  box.querySelectorAll('.item').forEach(it=>{let tries=0;it.querySelectorAll('.pill').forEach(b=>b.onclick=()=>{tries++;const ok=b.dataset.k===it.dataset.c;b.classList.add(ok?'ok':'no');b.disabled=true;
+    if(ok){it.querySelectorAll('.pill').forEach(x=>x.disabled=true);left--;if(tries===1)first++}
+    document.getElementById('sgr').innerHTML=`<b>${ok?'Correct.':'Not that one. Try again.'} ${left?left+' left to sort':`Finished: ${first} of ${g.items.length} right first time.`}</b>`})});
+  document.getElementById('again').onclick=()=>sortGame(g)}
+
+/* QUIZ */
+let pending=null,timer=null,keys=null;
+function quizSetup(){if(pending){const p=pending;pending=null;return run(p)}
+  const w=wrongs();let sel=new Set(TOPICS.map((_,i)=>i)),num=20,mode='practice';
+  app.innerHTML=`<div class="wrap stage"><h1>Set up a quiz</h1>
+  <fieldset><legend>Topics</legend><div class="row" id="qt">${TOPICS.map((t,i)=>`<button class="pill" aria-pressed="true" data-i="${i}">${i+1}. ${t.short}</button>`).join('')}</div><button class="pill" id="none" style="margin-top:10px">Clear all</button></fieldset>
+  <fieldset><legend>Number of questions</legend><div class="row" id="qn">${[10,20,40,'All'].map(n=>`<button class="pill" aria-pressed="${n===20}" data-n="${n}">${n}</button>`).join('')}</div></fieldset>
+  <fieldset><legend>Style</legend><div class="row" id="qm"><button class="pill" aria-pressed="true" data-m="practice">Practice: answer after each question</button><button class="pill" aria-pressed="false" data-m="exam">Exam: timed, answers at the end</button></div></fieldset>
+  <div class="row"><button class="btn" id="go"></button>${w.length?`<button class="btn line" id="mist">Practise my ${w.length} mistake${w.length>1?'s':''}</button>`:''}</div></div>`;
+  const go=document.getElementById('go'),upd=()=>{const pool=BANK.filter(q=>sel.has(q.t)).length,n=num==='All'?pool:Math.min(num,pool);go.disabled=!pool;go.textContent=pool?`Start ${n} questions`:'Choose a topic';document.getElementById('none').textContent=sel.size?'Clear all':'Select all'};
+  const pt=()=>document.querySelectorAll('#qt .pill').forEach(b=>b.setAttribute('aria-pressed',sel.has(+b.dataset.i)));
+  document.querySelectorAll('#qt .pill').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);pt();upd()});
+  document.getElementById('none').onclick=()=>{sel=sel.size?new Set():new Set(TOPICS.map((_,i)=>i));pt();upd()};
+  const one=(id,f)=>document.querySelectorAll(id+' .pill').forEach(b=>b.onclick=()=>{document.querySelectorAll(id+' .pill').forEach(x=>x.setAttribute('aria-pressed',x===b));f(b);upd()});
+  one('#qn',b=>num=b.dataset.n==='All'?'All':+b.dataset.n);one('#qm',b=>mode=b.dataset.m);
+  go.onclick=()=>{const p=shuffle(BANK.filter(q=>sel.has(q.t)));run({pool:num==='All'?p:p.slice(0,num),mode,label:sel.size===1?TOPICS[[...sel][0]].short:'Mixed topics'})};
+  if(w.length)document.getElementById('mist').onclick=()=>run({pool:w,mode:'practice',label:'My mistakes'});
+  upd()}
+
+function run(cfg){const qs=shuffle(cfg.pool).map(q=>({...q,o:q.tf?['True','False']:shuffle(q.opts),pick:null})),exam=cfg.mode==='exam',t0=Date.now();let k=0;
+  const clock=()=>{const s=Math.floor((Date.now()-t0)/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+  clearInterval(timer);if(exam)timer=setInterval(()=>{const c=document.getElementById('clk');if(c)c.textContent=clock()},1000);
+  const mark=q=>{q.pick===q.ans?delete S.wrong[q.id]:S.wrong[q.id]=1};
+  function show(focus){const q=qs[k],last=k===qs.length-1;
+    app.innerHTML=`<div class="wrap stage"><div class="row" style="justify-content:space-between"><b>Question ${k+1} of ${qs.length}</b><span class="muted">${cfg.label}${exam?` <span id="clk" style="margin-left:14px">${clock()}</span>`:''}</span></div><div class="prog"><i style="width:${(k+1)/qs.length*100}%"></i></div>
+    <h2 id="qh" tabindex="-1" style="outline:0">${q.tf?'True or false: ':''}${esc(q.q)}</h2><div style="margin-top:20px">${q.o.map((o,j)=>`<button class="opt" data-j="${j}"><b>${'ABCD'[j]}</b><span>${esc(o)}</span></button>`).join('')}</div><div id="fb" role="status"></div>
+    <div class="row" style="margin-top:20px">${exam&&k?'<button class="btn line" id="back">Previous</button>':''}<button class="btn" id="next">${last?'See my result':'Next question'}</button><button class="btn line" id="quit">${exam?'Leave exam':'Leave quiz'}</button></div></div>`;
+    const os=[...app.querySelectorAll('.opt')],nx=document.getElementById('next');
+    const paint=()=>{if(exam){os.forEach((b,j)=>{const p=q.o[j]===q.pick;b.classList.toggle('pick',p);b.setAttribute('aria-pressed',p)});return}
+      if(q.pick==null){nx.disabled=true;return}
+      nx.disabled=false;os.forEach((b,j)=>{b.disabled=true;const o=q.o[j];if(o===q.ans){b.classList.add('ok');b.insertAdjacentHTML('beforeend','<em>Correct</em>')}else if(o===q.pick){b.classList.add('no');b.insertAdjacentHTML('beforeend','<em>Your answer</em>')}});
+      document.getElementById('fb').innerHTML=`<div class="eg"><b>${q.pick===q.ans?'Correct.':'Not quite.'}</b> ${q.pick===q.ans?'':`The answer is “${esc(q.ans)}”. `}${esc(q.why)}<br><span class="muted">Notes: topic ${q.t+1}, ${esc(TOPICS[q.t].notes[q.sec][0])}</span></div>`};
+    const choose=j=>{if(!q.o[j]||(!exam&&q.pick!=null))return;q.pick=q.o[j];if(!exam){mark(q);save()}paint();if(!exam)nx.focus({preventScroll:true})};
+    os.forEach((b,j)=>b.onclick=()=>choose(j));
+    nx.onclick=()=>{if(last)end();else{k++;show(true)}};
+    const bk=document.getElementById('back');if(bk)bk.onclick=()=>{k--;show(true)};
+    document.getElementById('quit').onclick=()=>{stop();quizSetup();window.scrollTo(0,0)};
+    keys=e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const j='abcd'.indexOf(e.key.toLowerCase());if(j>-1&&e.key.length===1)choose(j)};
+    paint();if(focus){window.scrollTo(0,0);document.getElementById('qh').focus({preventScroll:true})}}
+  function end(){const time=clock();stop();if(exam)qs.forEach(mark);const right=qs.filter(q=>q.pick===q.ans).length,pc=Math.round(right/qs.length*100);
+    if(cfg.ti!=null)S.best[cfg.ti]=Math.max(S.best[cfg.ti]||0,pc);save();
+    const by=TOPICS.map((t,i)=>{const a=qs.filter(q=>q.t===i);return{i,n:a.length,r:a.filter(q=>q.pick===q.ans).length}}).filter(x=>x.n);
+    const miss=qs.filter(q=>q.pick!==q.ans);
+    app.innerHTML=`<div class="wrap stage"><h1 id="qh" tabindex="-1" style="outline:0">Your result</h1><p class="score">${right}/${qs.length}</p><p>${pc}% correct${exam?` in ${time}`:''}. ${miss.length?'Read the explanations below, then practise your mistakes.':'Every answer was right.'}</p>
+    <div class="row">${miss.length?'<button class="btn" id="redo">Practise these mistakes</button>':''}<button class="btn line" id="new">New quiz</button></div>
+    ${by.length>1?`<h2 style="margin-top:36px">By topic</h2>${by.map(x=>`<div class="res"><a href="#topic-${x.i+1}">${x.i+1}. ${TOPICS[x.i].short}</a><div class="prog"><i style="width:${x.r/x.n*100}%"></i></div><span>${x.r}/${x.n}</span></div>`).join('')}`:''}
+    <h2 style="margin-top:36px">Answers</h2>${qs.map((q,j)=>{const ok=q.pick===q.ans;return `<details ${ok?'':'open'}><summary>${j+1}. ${esc(q.q)} <span style="color:var(--${ok?'ok':'no'})">${ok?'Correct':'Wrong'}</span></summary><p>${ok?'':`Your answer: ${q.pick?esc(q.pick):'not answered'}<br>`}<b>Answer: ${esc(q.ans)}</b><br>${esc(q.why)}</p></details>`}).join('')}</div>`;
+    window.scrollTo(0,0);document.getElementById('qh').focus({preventScroll:true});
+    if(miss.length)document.getElementById('redo').onclick=()=>run({pool:miss,mode:'practice',label:'My mistakes'});
+    document.getElementById('new').onclick=()=>{quizSetup();window.scrollTo(0,0)}}
+  show(true)}
+const stop=()=>{clearInterval(timer);keys=null};
+addEventListener('keydown',e=>keys&&keys(e));
+
+/* FLASHCARDS */
+let deckT='all';
+function cards(){
+  const all=CARDS.flatMap((c,t)=>c.map((x,j)=>({id:t+'-'+j,t,f:x[0],b:x[1]}))).filter(c=>deckT==='all'||c.t===+deckT);
+  let q=shuffle(all.filter(c=>!S.known[c.id])),back=false;
+  app.innerHTML=`<div class="wrap stage"><h1>Flashcards</h1><p><label for="dk">Topic</label> <select id="dk" style="min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);max-width:100%"><option value="all">All topics</option>${TOPICS.map((t,i)=>`<option value="${i}" ${deckT===String(i)?'selected':''}>${i+1}. ${t.short}</option>`).join('')}</select></p><div id="fc"></div></div>`;
+  document.getElementById('dk').onchange=e=>{deckT=e.target.value;cards()};
+  const box=document.getElementById('fc');
+  function draw(){const known=all.filter(c=>S.known[c.id]).length;
+    if(!q.length){box.innerHTML=`<h2 style="margin:28px 0 12px">You know all ${all.length} cards here</h2><button class="btn" id="rs">Study them again</button>`;document.getElementById('rs').onclick=()=>{all.forEach(c=>delete S.known[c.id]);save();cards()};return}
+    const c=q[0];box.innerHTML=`<p class="muted">${known} of ${all.length} known. Topic ${c.t+1}: ${TOPICS[c.t].short}</p><button class="card ${back?'back':''}" id="cd" aria-live="polite">${esc(back?c.b:c.f)}</button><div class="row" style="margin-top:16px">${back?'<button class="btn" id="yes">I knew it</button><button class="btn line" id="nah">Show me again later</button>':'<button class="btn" id="fl">Show meaning</button>'}</div>`;
+    const fl=()=>{back=!back;draw();document.getElementById(back?'yes':'fl').focus({preventScroll:true})};
+    document.getElementById('cd').onclick=fl;
+    if(back){document.getElementById('yes').onclick=()=>{S.known[c.id]=1;save();q.shift();back=false;draw()};document.getElementById('nah').onclick=()=>{q.push(q.shift());back=false;draw()}}else document.getElementById('fl').onclick=fl}
+  draw()}
+
+/* ROUTES */
+function route(){stop();const h=location.hash.slice(1)||'home',m=h.match(/^topic-([1-4])$/);
+  if(m)topic(m[1]-1);else if(h==='quiz')quizSetup();else if(h==='cards')cards();else home();
+  document.title=(m?TOPICS[m[1]-1].title:h==='quiz'?'Quiz':h==='cards'?'Flashcards':'Electronic Records Management')+' | IMR531 revision';
+  document.querySelectorAll('nav a').forEach(a=>{const x=a.hash.slice(1);(x===h||(x==='home'&&h!=='quiz'&&h!=='cards'))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  window.scrollTo({top:0,behavior:'instant'})}
+addEventListener('hashchange',route);
+document.querySelector('nav a[href="#quiz"]').onclick=()=>{if(location.hash==='#quiz')route()};
+const rb=document.getElementById('reset');let armed=0;
+rb.onclick=()=>{if(!armed){armed=1;rb.textContent='Press again to clear everything';setTimeout(()=>{armed=0;rb.textContent='Clear my progress'},4000);return}S={done:{},best:{},wrong:{},known:{},text:{}};save();armed=0;rb.textContent='Clear my progress';route()};
+route();
+}
+</script>
+</body>
+</html>
